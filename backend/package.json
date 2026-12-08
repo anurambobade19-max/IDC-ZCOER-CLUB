@@ -1,0 +1,14 @@
+{
+  "name": "idc-zcoer-backend",
+  "version": "1.0.0",
+  "description": "SQLite backend for Indian Data Club ZCOER portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "sqlite3": "^5.1.7"
+  }
+}
