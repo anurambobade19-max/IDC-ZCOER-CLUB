@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join IDC | IDC ZCOER</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar"><a href="index.html" class="brand"><div class="brand-logo-wrap"><img class="idc-logo-navbar" src="assets/idc-zcoer-logo.png" alt="IDC ZCOER logo"></div><div class="brand-text"><div class="brand-top">IDC <span class="campus-tag">ZCOER</span></div><span class="brand-subtitle">INDIAN DATA CLUB</span></div></a><nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="idc-india.html">IDC India</a><a href="team.html">Team</a><a href="events.html">Events</a><a href="workshops.html">Workshops</a><a href="past-events.html">Past Events</a><a href="join.html" class="nav-join active" aria-current="page">Join IDC</a><a href="login.html" class="nav-login">Login</a></nav></header>
+    <main>
+        <section class="page-intro"><span class="section-pill">GET INVOLVED</span><h1>Join <span class="text-lime">IDC ZCOER</span></h1><p class="lead-text">Students from any branch and year at ZCOER can join the community to learn, collaborate, and build with Data and AI.</p></section>
+        <section class="section page-section"><div class="grid-2"><div class="navy-card membership-intro"><h2>Become part of the community</h2><p>Explore practical learning, peer collaboration, technical sessions, and student projects with IDC ZCOER.</p><p>Your details are validated in this form, but are not sent or stored: a membership submission service is not currently configured.</p></div>
+            <div class="navy-card"><h2>Membership registration</h2><form id="join-form" autocomplete="on">
+                <label for="join-name">Full name <span aria-hidden="true">*</span></label><input type="text" id="join-name" name="fullName" autocomplete="name" minlength="2" maxlength="100" required>
+                <label for="join-email">Email <span aria-hidden="true">*</span></label><input type="email" id="join-email" name="email" autocomplete="email" maxlength="254" required>
+                <label for="join-phone">Phone number</label><input type="tel" id="join-phone" name="phone" autocomplete="tel" inputmode="tel" title="Enter a valid 10-digit Indian mobile number, optionally with +91.">
+                <label for="join-zcoer-id">ZPRN / Roll number (optional)</label><input type="text" id="join-zcoer-id" name="zcoerId" maxlength="50">
+                <label for="join-dept">Department <span aria-hidden="true">*</span></label><select id="join-dept" name="department" required><option value="">Select department</option><option value="AI &amp; Data Science">AI &amp; Data Science</option><option value="Computer Engineering">Computer Engineering</option><option value="AI &amp; Machine Learning">AI &amp; Machine Learning</option><option value="Information Technology">Information Technology</option><option value="E&amp;TC Engineering">E&amp;TC Engineering</option><option value="Other">Other</option></select>
+                <label for="join-year">Academic year <span aria-hidden="true">*</span></label><select id="join-year" name="year" required><option value="">Select academic year</option><option value="First Year">First Year</option><option value="Second Year">Second Year</option><option value="Third Year">Third Year</option><option value="Final Year">Final Year</option></select>
+                <button type="submit" class="btn-lime full-width">Submit membership</button><p id="join-status" class="form-msg" role="status" aria-live="polite"></p>
+            </form></div></div></section>
+    </main>
+    <footer class="footer"><div class="footer-container"><div class="footer-top"><div class="footer-brand-col"><a href="index.html" class="brand"><div class="brand-logo-wrap"><img class="idc-logo-footer" src="assets/idc-zcoer-logo.png" alt="IDC ZCOER logo"></div><div class="brand-text"><div class="brand-top">IDC <span class="campus-tag">ZCOER</span></div></div></a><p class="footer-tagline">“Built by Data Folks, For the Data Folks.”</p><p class="footer-about">Indian Data Club • Zeal College of Engineering &amp; Research, Pune.</p></div><div class="footer-col"><h4>EXPLORE</h4><ul><li><a href="about.html">About Us</a></li><li><a href="idc-india.html">IDC India</a></li><li><a href="team.html">Team</a></li><li><a href="events.html">Events</a></li><li><a href="workshops.html">Workshops</a></li><li><a href="past-events.html">Past Events</a></li></ul></div><div class="footer-col"><h4>GET INVOLVED</h4><p class="footer-info"><strong>ZCOER</strong><br>Zeal College of Engineering &amp; Research, Pune</p><a href="join.html" class="btn-lime">Join IDC ↗</a></div></div><div class="footer-bottom"><span>© 2026 IDC • ZCOER</span><span>Indian Data Club</span></div></div></footer>
+    <script src="script.js"></script>
+</body>
+</html>

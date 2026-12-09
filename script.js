@@ -1,6 +1,3 @@
-const API_URL = 'http://localhost:5000/api';
-let currentEvents = [];
-
 // Each member listed once under their team
 const membersList = [
     { initials: "SM", name: "Suyash Mane", role: "SECRETARY", team: "Leadership", dept: "IDC • ZCOER", bio: "Secretary for Indian Data Club — ZCOER." },
@@ -89,8 +86,11 @@ function createFlipCard(m) {
     `;
 }
 
+
 function renderTeamGroups(selectedTeam = 'ALL') {
     const container = document.getElementById('team-groups-container');
+    if (!container) return;
+
     const groups = selectedTeam === 'ALL' ? teamsOrder : [selectedTeam];
 
     container.innerHTML = groups.map((teamName, index) => {
@@ -107,47 +107,19 @@ function renderTeamGroups(selectedTeam = 'ALL') {
 }
 
 function filterTeam(teamName, btnEl) {
-    document.querySelectorAll('#team-filter-bar .filter-chip').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll('#team-filter-bar .filter-chip').forEach(c => {
+        c.classList.remove('active');
+        c.setAttribute('aria-pressed', 'false');
+    });
     if (btnEl) btnEl.classList.add('active');
+    if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
     renderTeamGroups(teamName);
 }
 
+document.querySelectorAll('#team-filter-bar .filter-chip').forEach(button => {
+    button.setAttribute('aria-pressed', button.classList.contains('active') ? 'true' : 'false');
+});
 renderTeamGroups('ALL');
-
-// Events (No upcoming event by default)
-function renderEvents() {
-    const grid = document.getElementById('events-grid');
-    const emptyState = document.getElementById('empty-events-state');
-
-    if (!currentEvents.length) {
-        emptyState.classList.remove('hidden');
-        grid.innerHTML = '';
-        return;
-    }
-
-    emptyState.classList.add('hidden');
-    grid.innerHTML = currentEvents.map(ev => `
-        <div class="navy-card">
-            <span class="status-badge ${ev.status === 'UPCOMING' ? 'live' : 'done'}">${ev.status}</span>
-            <h3>${ev.title}</h3>
-            <p class="event-meta">📅 ${ev.schedule_venue}</p>
-            <p>${ev.description}</p>
-        </div>
-    `).join('');
-}
-
-async function loadEvents() {
-    try {
-        const res = await fetch(`${API_URL}/portal-data`);
-        const data = await res.json();
-        if (data.success) {
-            currentEvents = data.events || [];
-        }
-    } catch {}
-    renderEvents();
-}
-
-loadEvents();
 
 // Interactive Kinetic Words
 const kWords = document.querySelectorAll('.k-word');
@@ -155,6 +127,7 @@ const kDesc = document.getElementById('kinetic-desc');
 let kIndex = 2;
 
 function setActiveKWord(index) {
+    if (!kWords.length || !kDesc) return;
     kWords.forEach(w => w.classList.remove('active'));
     kWords[index].classList.add('active');
     kDesc.textContent = kWords[index].dataset.desc;
@@ -166,9 +139,11 @@ kWords.forEach((word, idx) => {
     word.addEventListener('click', () => setActiveKWord(idx));
 });
 
-setInterval(() => {
-    setActiveKWord((kIndex + 1) % kWords.length);
-}, 3200);
+if (kWords.length && kDesc) {
+    window.setInterval(() => {
+        setActiveKWord((kIndex + 1) % kWords.length);
+    }, 3200);
+}
 
 // FAQ Accordion
 document.querySelectorAll('.faq-question').forEach(btn => {
@@ -179,65 +154,37 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     });
 });
 
-function openJoinModal(e) {
-    if (e) e.preventDefault();
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-    document.getElementById('join-name').focus();
+const joinForm = document.getElementById('join-form');
+if (joinForm) {
+    const phoneField = joinForm.elements.phone;
+    phoneField.addEventListener('input', () => phoneField.setCustomValidity(''));
+
+    joinForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const status = document.getElementById('join-status');
+        const formData = Object.fromEntries(new FormData(joinForm).entries());
+
+        try {
+            await submitMembership(formData);
+        } catch (error) {
+            status.style.color = '#ef4444';
+            status.textContent = error.message;
+        }
+    });
 }
 
-// Join Form -> SQLite DB
-document.getElementById('join-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('join-status');
-    const body = {
-        fullName: document.getElementById('join-name').value,
-        email: document.getElementById('join-email').value,
-        phone: document.getElementById('join-phone').value,
-        zcoerId: document.getElementById('join-zcoer-id').value,
-        department: document.getElementById('join-dept').value,
-        year: document.getElementById('join-year').value
-    };
+async function submitMembership(formData) {
+    if (!joinForm.reportValidity()) return;
 
-    try {
-        const res = await fetch(`${API_URL}/join`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-        });
-        const data = await res.json();
-        status.style.color = data.success ? '#bef264' : '#ef4444';
-        status.textContent = data.message;
-        if (data.success) e.target.reset();
-    } catch {
-        status.style.color = '#ef4444';
-        status.textContent = 'Backend server offline. Run "npm start" inside backend folder.';
+    const phoneField = joinForm.elements.phone;
+    const phoneDigits = String(formData.phone || '').replace(/\D/g, '');
+    if (phoneDigits && !/^(?:91)?[6-9][0-9]{9}$/.test(phoneDigits)) {
+        phoneField.setCustomValidity('Enter a valid 10-digit Indian mobile number, optionally with +91.');
+        joinForm.reportValidity();
+        return;
     }
-});
 
-// Contact Form -> SQLite DB
-document.getElementById('contact-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = document.getElementById('contact-status');
-    const body = {
-        name: document.getElementById('contact-name').value,
-        email: document.getElementById('contact-email').value,
-        phone: document.getElementById('contact-phone').value,
-        subject: document.getElementById('contact-subject').value,
-        message: document.getElementById('contact-message').value
-    };
-
-    try {
-        const res = await fetch(`${API_URL}/contact`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
-        });
-        const data = await res.json();
-        status.style.color = data.success ? '#bef264' : '#ef4444';
-        status.textContent = data.message;
-        if (data.success) e.target.reset();
-    } catch {
-        status.style.color = '#ef4444';
-        status.textContent = 'Backend server offline. Run "npm start" inside backend folder.';
-    }
-});
+    // Replace this integration point with the approved membership API endpoint.
+    void formData;
+    throw new Error('Your details have not been sent. Membership registration is not connected to a backend yet.');
+}
